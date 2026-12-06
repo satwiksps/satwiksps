@@ -13,6 +13,7 @@ I'm **Satwik Sai Prakash Sahoo**. I build **ML infrastructure, coding-agent tool
 ▸ **Runner-up · National-level hackathon · IIIT Nagpur · Built a [Quantum MLOps Pipeline](https://github.com/satwiksps/quantum-mlops-pipeline)**<br>
 ▸ **Created [OpenOrganizations](https://openorganizations.site/) · 50,000+ monthly views · Helping developers find open-source communities**<br>
 ▸ **Published [Hybrid Quantum-MambaVision](https://link.springer.com/chapter/10.1007/978-981-92-2014-4_38) · PAKDD 2026 Workshops, Hong Kong · Springer LNCS**<br>
+▸ **Co-authored [an opposite-action benchmark for temporal grounding](https://arxiv.org/abs/2611.38002) · Accepted at AAAI 2027 ASTAD Workshop, Canada**<br>
 ▸ **Created developer tools and libraries · 1,000+ combined package downloads in the last 30 days**<br>
 ▸ **IBM Qiskit Advocate Mentorship Program 2025 · Built [QuDET Python library](https://pypi.org/project/qudet/)**<br>
 <img align="right" width="250" src="https://www.satwiksps.site/api/profile-counter" alt="GitHub profile views" />
