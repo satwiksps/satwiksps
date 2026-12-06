@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import lora from "../../public/images/paper-pakdd-lora.png";
 import qca from "../../public/images/paper-pakdd-qca.png";
 import architecture from "../../public/images/paper-pakdd-architecture.png";
-import margin from "../../public/images/paper-margin-abstention.png";
+import missingEvents from "../../public/images/paper-missing-expected-events.png";
 
 export default function PublicationsSection() {
   return (
@@ -30,17 +30,17 @@ export default function PublicationsSection() {
         </a>
       </li>
       <li>
-        <a href="https://arxiv.org/abs/2611.00026" target="_blank" rel="noopener noreferrer" className="content-card">
+        <a href="https://arxiv.org/abs/2611.38002" target="_blank" rel="noopener noreferrer" className="content-card">
           <div className="publication-figure">
             <Image
-              src={margin}
-              alt="Waterbirds examples comparing when margin and maximum-logit scores abstain, with group coverage results"
+              src={missingEvents}
+              alt="Temporal grounding examples comparing an original event with absent and opposite actions, plus reversed-frame verification"
               unoptimized
             />
           </div>
           <div className="content-card-body publication-details">
-            <h3 className="item-title">The Margin Knows the Background: Uneven Abstention in Frozen Vision-Language Models</h3>
-            <p className="item-meta">Under Review at a Top Conference, Preprint Uploaded to arXiv</p>
+            <h3 className="item-title">Detecting Missing Expected Events in Temporal Grounding with Opposite-Action Videos</h3>
+            <p className="item-meta">Accepted at the ASTAD Workshop, AAAI 2027 · Montréal, Canada</p>
             <ArrowUpRight size={18} aria-hidden="true" />
           </div>
         </a>
