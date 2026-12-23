@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import {
   Activity,
   AppWindow,
@@ -205,9 +205,9 @@ const skills: {
 
 export default function StackBox() {
   const [activeCategory, setActiveCategory] = useState<CategoryName>("All Skills");
-  const filteredSkills = activeCategory === "All Skills"
-    ? skills
-    : skills.filter(({ category }) => category === activeCategory);
+  const groups = categories.filter(({ name }) =>
+    name !== "All Skills" && (activeCategory === "All Skills" || activeCategory === name),
+  );
 
   return (
     <>
@@ -220,19 +220,30 @@ export default function StackBox() {
             aria-pressed={activeCategory === name}
             onClick={() => setActiveCategory(name)}
           >
-            <Icon size={14} aria-hidden="true" />
+            <Icon size={15} aria-hidden="true" />
             {name}
           </button>
         ))}
       </div>
-      <ul className="skill-list">
-        {filteredSkills.map(({ name, icon: Icon, color }) => (
-          <li key={name} className="skill">
-            <Icon size={15} aria-hidden="true" style={{ color: color === "#000000" ? undefined : color }} />
-            {name}
-          </li>
+      <div className="stack-groups">
+        {groups.map(({ name: group }) => (
+          <div key={group} className="stack-group">
+            <h3>{group}</h3>
+            <ul className="skill-list">
+              {skills.filter(({ category }) => category === group).map(({ name, icon: Icon, color }) => (
+                <li
+                  key={name}
+                  className="skill"
+                  style={color === "#000000" ? undefined : { "--brand": color } as CSSProperties}
+                >
+                  <Icon size={15} aria-hidden="true" />
+                  {name}
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
-      </ul>
+      </div>
     </>
   );
 }

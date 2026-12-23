@@ -20,15 +20,14 @@ export default function RotatingText({ texts }: TextProps) {
   }, [count]);
 
   return (
-    <div className="relative h-8 overflow-hidden text2 font-medium w-full text-left">
+    <div className="rotating-text">
       <div
-        className="transition-transform duration-700 ease-out"
         style={{
-          transform: `translateY(-${index * 2}rem)`,
+          transform: `translateY(-${index * 1.6}em)`,
         }}
       >
         {texts.map((text, i) => (
-          <div key={text} aria-hidden={i !== index} className="h-8 flex items-center">
+          <div key={text} aria-hidden={i !== index}>
             {text}
           </div>
         ))}

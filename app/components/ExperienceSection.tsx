@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { ChevronDown } from "lucide-react";
 
 const experiences = [
   {
@@ -50,7 +51,7 @@ const experiences = [
 
 export default function ExperienceSection() {
   return (
-    <ul className="profile-list">
+    <ul className="entry-list">
       {experiences.map((experience, index) => (
         <ExperienceEntry key={experience.company} experience={experience} id={`experience-details-${index}`} />
       ))}
@@ -60,45 +61,41 @@ export default function ExperienceSection() {
 
 function ExperienceEntry({ experience, id }: { experience: (typeof experiences)[number]; id: string }) {
   const [expanded, setExpanded] = useState(false);
+  const [preview, ...details] = experience.bullets;
 
   return (
-    <li className="profile-list-row">
-      <Image src={experience.image} alt="" width={48} height={48} className="experience-logo" />
-      <div className="profile-list-body">
-        <h3 className="item-title">{experience.company}</h3>
-        <p>{experience.role}</p>
-        <p className="item-meta">
-          {experience.period}
-          {experience.link && (
-            <>
-              {" · "}
-              <a href={experience.link.href} target="_blank" rel="noopener noreferrer" className="accent-link">
-                {experience.link.label}
-              </a>
-            </>
-          )}
-        </p>
-        <div className="experience-description" data-expanded={expanded}>
-          <div id={id}>
-            {expanded ? (
-              <ul className="bullet-list">
-                {experience.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
+    <li className="entry">
+      <Image src={experience.image} alt="" width={44} height={44} className="entry-logo" />
+      <h3 className="item-title">{experience.company}</h3>
+      <p className="entry-role">{experience.role}</p>
+      <p className="entry-date">{experience.period}</p>
+      <p className="entry-link">
+        <a href={experience.link.href} target="_blank" rel="noopener noreferrer" className="accent-link">
+          {experience.link.label}
+        </a>
+      </p>
+      <div className="entry-details" data-expanded={expanded}>
+        <div id={id}>
+          <p className="bullet"><span className="entry-preview">{preview}</span></p>
+          {details.length > 0 && (
+            <div className="entry-more" inert={!expanded}>
+              <ul>
+                {details.map((bullet) => <li key={bullet} className="bullet">{bullet}</li>)}
               </ul>
-            ) : (
-              <p className="experience-preview">{experience.bullets[0]}</p>
-            )}
-          </div>
-          <button
-            type="button"
-            className="experience-toggle"
-            aria-label={`See ${expanded ? "less" : "more"} about ${experience.company}`}
-            aria-expanded={expanded}
-            aria-controls={id}
-            onClick={() => setExpanded(!expanded)}
-          >
-            {expanded ? "See less" : "see more"}
-          </button>
+            </div>
+          )}
         </div>
+        <button
+          type="button"
+          className="entry-toggle"
+          aria-label={`See ${expanded ? "less" : "more"} about ${experience.company}`}
+          aria-expanded={expanded}
+          aria-controls={id}
+          onClick={() => setExpanded(!expanded)}
+        >
+          {expanded ? "See less" : "See more"}
+          <ChevronDown size={16} aria-hidden="true" />
+        </button>
       </div>
     </li>
   );

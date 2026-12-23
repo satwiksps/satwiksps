@@ -28,15 +28,14 @@ const education = [
 
 export default function EducationSection() {
   return (
-    <ul className="profile-list">
+    <ul className="entry-list">
       {education.map(({ school, logo, program, period, grade }) => (
-        <li key={program} className="profile-list-row">
-          <Image src={logo} alt="" width={48} height={48} sizes="48px" className="education-logo" />
-          <div className="profile-list-body">
-            <h3 className="item-title">{school}</h3>
-            <p>{program}</p>
-            <p className="item-meta">{period} · {grade}</p>
-          </div>
+        <li key={program} className="entry">
+          <Image src={logo} alt="" width={44} height={44} sizes="44px" className="entry-logo" />
+          <h3 className="item-title">{school}</h3>
+          <p className="entry-role">{program}</p>
+          <p className="entry-date">{period}</p>
+          <p className="entry-link">{grade}</p>
         </li>
       ))}
     </ul>

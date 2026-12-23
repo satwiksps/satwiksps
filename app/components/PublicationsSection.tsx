@@ -7,9 +7,9 @@ import missingEvents from "../../public/images/paper-missing-expected-events.png
 
 export default function PublicationsSection() {
   return (
-    <ul className="content-grid publication-grid">
+    <ul className="card-grid">
       <li>
-        <a href="https://arxiv.org/abs/2605.16404" target="_blank" rel="noopener noreferrer" className="content-card">
+        <a href="https://arxiv.org/abs/2605.16404" target="_blank" rel="noopener noreferrer" className="card">
           <div className="publication-figure publication-figure-composite">
             <Image src={lora} alt="Low-rank adaptation diagram showing frozen weights and two trainable matrices" unoptimized />
             <Image src={qca} alt="Quantum channel attention circuit and gating workflow" unoptimized />
@@ -20,7 +20,7 @@ export default function PublicationsSection() {
               className="publication-figure-wide"
             />
           </div>
-          <div className="content-card-body publication-details">
+          <div className="card-body publication-details">
             <h3 className="item-title">
               Hybrid Quantum-MambaVision: A Quantum-enhanced State Space Model for Calibrated Mixed-type Wafer Defect Detection
             </h3>
@@ -30,7 +30,7 @@ export default function PublicationsSection() {
         </a>
       </li>
       <li>
-        <a href="https://arxiv.org/abs/2611.38002" target="_blank" rel="noopener noreferrer" className="content-card">
+        <a href="https://arxiv.org/abs/2611.38002" target="_blank" rel="noopener noreferrer" className="card">
           <div className="publication-figure">
             <Image
               src={missingEvents}
@@ -38,7 +38,7 @@ export default function PublicationsSection() {
               unoptimized
             />
           </div>
-          <div className="content-card-body publication-details">
+          <div className="card-body publication-details">
             <h3 className="item-title">Detecting Missing Expected Events in Temporal Grounding with Opposite-Action Videos</h3>
             <p className="item-meta">Accepted at the ASTAD Workshop, AAAI 2027 · Montréal, Canada</p>
             <ArrowUpRight size={18} aria-hidden="true" />
