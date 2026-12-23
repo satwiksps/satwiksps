@@ -41,24 +41,21 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
   if (!project) notFound();
 
   return (
-    <main className="portfolio-shell">
-      <article className="portfolio-card detail-card">
-        <div className="detail-nav">
-          <Link href="/#projects" className="accent-link">
-            <ArrowLeft size={16} aria-hidden="true" /> Projects
-          </Link>
-        </div>
-
-        <header className="project-overview">
+    <main>
+      <article>
+        <header className="file project-overview">
           <div>
+            <Link href="/#projects" className="back-link">
+              <ArrowLeft size={16} aria-hidden="true" /> Projects
+            </Link>
             <h1>{project.heading}</h1>
             <p className="item-meta">{project.subheading}</p>
             <p className="project-description">{project.description}</p>
             <ul className="project-links" aria-label="Project links">
               {project.links.map(({ label, href }) => (
                 <li key={href}>
-                  <a href={href} target="_blank" rel="noopener noreferrer" className="social-button">
-                    {label} <ArrowUpRight size={14} aria-hidden="true" />
+                  <a href={href} target="_blank" rel="noopener noreferrer" className="button">
+                    {label} <ArrowUpRight size={15} aria-hidden="true" />
                   </a>
                 </li>
               ))}
@@ -67,14 +64,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           <Image
             src={project.image}
             alt={project.alt}
-            sizes="(min-width: 1024px) 470px, (min-width: 741px) 50vw, 92vw"
+            sizes="(min-width: 1200px) 560px, (min-width: 860px) 45vw, 94vw"
             quality={85}
             loading="eager"
             className="project-detail-image"
           />
         </header>
 
-        <section className="project-detail-section" aria-labelledby="project-results">
+        <section className="file" aria-labelledby="project-results">
           <h2 id="project-results">Measured results</h2>
           <ul className="project-results">
             {project.results.map(({ value, label, context }) => (
@@ -87,14 +84,14 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </ul>
         </section>
 
-        <section className="project-detail-section" aria-labelledby="project-implementation">
+        <section className="file" aria-labelledby="project-implementation">
           <h2 id="project-implementation">What I built</h2>
           <div className="detail-copy">
             {project.implementation.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           </div>
         </section>
 
-        <section className="project-detail-section" aria-labelledby="project-stack">
+        <section className="file" aria-labelledby="project-stack">
           <h2 id="project-stack">Stack</h2>
           <ul className="skill-list">
             {project.tech.map((technology) => <li className="skill" key={technology}>{technology}</li>)}

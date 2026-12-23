@@ -71,24 +71,26 @@ const achievements = [
 
 export default function AccomplishmentsSection() {
   return (
-    <ul className="bullet-list accomplishments-list">
+    <ul className="check-list">
       {achievements.map(({ description, link }, index) => (
         <li key={index}>
-          {description}
-          {link && (
-            <>
-              {" · "}
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={link.name}
-                className="accent-link"
-              >
-                {link.label}
-              </a>
-            </>
-          )}
+          <p>
+            {description}
+            {link && (
+              <>
+                {" · "}
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={link.name}
+                  className="accent-link"
+                >
+                  {link.label}
+                </a>
+              </>
+            )}
+          </p>
         </li>
       ))}
     </ul>

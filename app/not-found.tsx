@@ -3,10 +3,10 @@ import Link from "next/link";
 
 export default function NotFound() {
   return (
-    <main className="portfolio-shell">
-      <section className="portfolio-card detail-card">
+    <main>
+      <section className="file not-found">
         <h1>Page not found</h1>
-        <Link href="/" className="accent-link mt-3 inline-flex items-center gap-2">
+        <Link href="/" className="back-link">
           <ArrowLeft size={16} aria-hidden="true" /> Go home
         </Link>
       </section>

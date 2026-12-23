@@ -23,13 +23,13 @@ export default function BlogsSection() {
 
   return (
     <>
-      <ul className="content-grid">
+      <ul className="card-grid">
         {arr.map((blog) => (
           <li key={blog.link}>
-            <Link href={blog.link} target="_blank" rel="noopener noreferrer" className="content-card content-card-body">
+            <Link href={blog.link} target="_blank" rel="noopener noreferrer" className="card card-body">
               <p className="item-meta"><time dateTime={blog.date}>{blog.date}</time> · {blog.readTime}</p>
               <h3 className="item-title">{blog.heading}</h3>
-              <p>{blog.summary}</p>
+              <p className="card-text">{blog.summary}</p>
               <p className="tag-list">{blog.tags.map((tag) => <span key={tag}>#{tag}</span>)}</p>
             </Link>
           </li>

@@ -1,8 +1,17 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
-import { GitPullRequest, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 const mergedPullRequestsQuery = "is:pr author:satwiksps is:merged is:public";
 const contributionsSearch = new URLSearchParams({ q: mergedPullRequestsQuery, type: "pullrequests" });
+
+const repositoryColors: Record<string, string> = {
+  "UrumiAI/otta.sh": "var(--sand)",
+  "sbi-dev/sbi": "var(--blue)",
+  "podman-container-tools/podman": "var(--mauve)",
+  "aeon-toolkit/aeon": "var(--sage)",
+  "flatcar/baselayout": "var(--clay)",
+};
 
 async function getMergedContributionCount() {
   const params = new URLSearchParams({ q: mergedPullRequestsQuery, per_page: "1" });
@@ -133,17 +142,14 @@ export default async function OpenSourceSection() {
 
   return (
     <>
-      <ul className="content-grid contribution-grid">
+      <ul className="commit-log">
         {prs.map(({ org, pr, link, title, label, impact }) => (
-          <li key={link}>
-            <Link href={link} target="_blank" rel="noopener noreferrer" className="content-card content-card-body contribution-card">
-              <p className="item-meta contribution-repo">
-                <GitPullRequest size={14} aria-hidden="true" />
-                <span>{org}</span>
-                <span className="contribution-number">{pr}</span>
-              </p>
+          <li key={link} style={{ "--repository": repositoryColors[org] } as CSSProperties}>
+            <Link href={link} target="_blank" rel="noopener noreferrer" className="commit">
+              <span className="commit-number">{pr}</span>
               <h3 className="item-title">{title}</h3>
-              <p className="contribution-impact">{impact} <span className="item-meta">· {label}</span></p>
+              <span className="commit-repository">{org}</span>
+              <p className="commit-impact">{impact} · {label}</p>
             </Link>
           </li>
         ))}
